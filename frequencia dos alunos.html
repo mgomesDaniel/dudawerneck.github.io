@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Média e Presença</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg space-y-6">
+        <h1 class="text-3xl font-bold text-gray-800 text-center">Calculadora do Aluno</h1>
+        <p class="text-gray-600 text-center">Calcule a média de notas e a porcentagem de presença para saber se o aluno foi aprovado!</p>
+
+        <!-- Seção de Configurações -->
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold text-gray-700">Critérios de Aprovação</h2>
+            <div>
+                <label for="notaMinima" class="block text-gray-700 font-medium">Nota Mínima para Aprovação</label>
+                <input type="number" id="notaMinima" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" value="60" required>
+            </div>
+            <div>
+                <label for="presencaMinima" class="block text-gray-700 font-medium">Presença Mínima (%)</label>
+                <input type="number" id="presencaMinima" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" value="70" required>
+            </div>
+        </div>
+        
+        <!-- Seção de Notas -->
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold text-gray-700">Notas</h2>
+            <div>
+                <label for="nota1" class="block text-gray-700 font-medium">Nota 1</label>
+                <input type="number" id="nota1" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" step="0.01" required>
+            </div>
+            <div>
+                <label for="nota2" class="block text-gray-700 font-medium">Nota 2</label>
+                <input type="number" id="nota2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" step="0.01" required>
+            </div>
+            <div>
+                <label for="nota3" class="block text-gray-700 font-medium">Nota 3</label>
+                <input type="number" id="nota3" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" step="0.01" required>
+            </div>
+        </div>
+
+        <!-- Seção de Presença -->
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold text-gray-700">Presença</h2>
+            <div>
+                <label for="aulasTotais" class="block text-gray-700 font-medium">Número Total de Aulas</label>
+                <input type="number" id="aulasTotais" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" required>
+            </div>
+            <div>
+                <label for="aulasAssistidas" class="block text-gray-700 font-medium">Aulas Assistidas</label>
+                <input type="number" id="aulasAssistidas" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" required>
+            </div>
+        </div>
+
+        <!-- Botão e Resultado -->
+        <div class="flex flex-col space-y-4">
+            <button onclick="calcular()" class="w-full px-4 py-2 bg-sky-600 text-white font-bold rounded-lg shadow-md hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 transition-all duration-300">
+                Calcular Resultado
+            </button>
+            <div id="resultado" class="text-center text-lg font-semibold min-h-[2rem]"></div>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            try {
+                // Obter as notas
+                const nota1 = parseFloat(document.getElementById('nota1').value);
+                const nota2 = parseFloat(document.getElementById('nota2').value);
+                const nota3 = parseFloat(document.getElementById('nota3').value);
+
+                // Obter a presença
+                const aulasTotais = parseInt(document.getElementById('aulasTotais').value);
+                const aulasAssistidas = parseInt(document.getElementById('aulasAssistidas').value);
+
+                // Obter os critérios de aprovação
+                const notaMinima = parseFloat(document.getElementById('notaMinima').value);
+                const presencaMinima = parseFloat(document.getElementById('presencaMinima').value);
+
+                // Verificação de entradas inválidas
+                if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(aulasTotais) || isNaN(aulasAssistidas) || isNaN(notaMinima) || isNaN(presencaMinima)) {
+                    document.getElementById('resultado').textContent = "Erro: Por favor, preencha todos os campos com números válidos.";
+                    document.getElementById('resultado').className = "text-center text-red-500 font-semibold";
+                    return;
+                }
+
+                // Cálculo da média de notas
+                const media = (nota1 + nota2 + nota3) / 3;
+
+                // Cálculo da porcentagem de presença
+                let porcentagem_presenca = 0;
+                if (aulasTotais > 0) {
+                    porcentagem_presenca = (aulasAssistidas / aulasTotais) * 100;
+                }
+
+                // Exibir médias calculadas
+                let resultadoTexto = `Sua média de notas é: ${media.toFixed(2)}<br>`;
+                resultadoTexto += `Sua porcentagem de presença é: ${porcentagem_presenca.toFixed(2)}%<br>`;
+
+                // Verificação final de aprovação
+                if (media >= notaMinima && porcentagem_presenca >= presencaMinima) {
+                    resultadoTexto += "Parabéns! O aluno foi aprovado no ano!";
+                    document.getElementById('resultado').className = "text-center text-green-600 font-bold";
+                } else {
+                    resultadoTexto += "Infelizmente, o aluno foi reprovado.";
+                    document.getElementById('resultado').className = "text-center text-red-500 font-bold";
+                }
+
+                document.getElementById('resultado').innerHTML = resultadoTexto;
+
+            } catch (e) {
+                document.getElementById('resultado').textContent = "Ocorreu um erro no cálculo. Por favor, verifique os valores.";
+                document.getElementById('resultado').className = "text-center text-red-500 font-semibold";
+            }
+        }
+    </script>
+</body>
+</html>
