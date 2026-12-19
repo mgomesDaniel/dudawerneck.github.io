@@ -1,127 +1,47 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Média e Presença</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<title>Notas em dia — demonstração</title>
+<link rel="stylesheet" href="assets/prototipo.css">
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
-
-    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg space-y-6">
-        <h1 class="text-3xl font-bold text-gray-800 text-center">Calculadora do Aluno</h1>
-        <p class="text-gray-600 text-center">Calcule a média de notas e a porcentagem de presença para saber se o aluno foi aprovado!</p>
-
-        <!-- Seção de Configurações -->
-        <div class="space-y-4">
-            <h2 class="text-2xl font-semibold text-gray-700">Critérios de Aprovação</h2>
-            <div>
-                <label for="notaMinima" class="block text-gray-700 font-medium">Nota Mínima para Aprovação</label>
-                <input type="number" id="notaMinima" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" value="60" required>
-            </div>
-            <div>
-                <label for="presencaMinima" class="block text-gray-700 font-medium">Presença Mínima (%)</label>
-                <input type="number" id="presencaMinima" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" value="70" required>
-            </div>
-        </div>
-        
-        <!-- Seção de Notas -->
-        <div class="space-y-4">
-            <h2 class="text-2xl font-semibold text-gray-700">Notas</h2>
-            <div>
-                <label for="nota1" class="block text-gray-700 font-medium">Nota 1</label>
-                <input type="number" id="nota1" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" step="0.01" required>
-            </div>
-            <div>
-                <label for="nota2" class="block text-gray-700 font-medium">Nota 2</label>
-                <input type="number" id="nota2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" step="0.01" required>
-            </div>
-            <div>
-                <label for="nota3" class="block text-gray-700 font-medium">Nota 3</label>
-                <input type="number" id="nota3" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" step="0.01" required>
-            </div>
-        </div>
-
-        <!-- Seção de Presença -->
-        <div class="space-y-4">
-            <h2 class="text-2xl font-semibold text-gray-700">Presença</h2>
-            <div>
-                <label for="aulasTotais" class="block text-gray-700 font-medium">Número Total de Aulas</label>
-                <input type="number" id="aulasTotais" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" required>
-            </div>
-            <div>
-                <label for="aulasAssistidas" class="block text-gray-700 font-medium">Aulas Assistidas</label>
-                <input type="number" id="aulasAssistidas" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500" required>
-            </div>
-        </div>
-
-        <!-- Botão e Resultado -->
-        <div class="flex flex-col space-y-4">
-            <button onclick="calcular()" class="w-full px-4 py-2 bg-sky-600 text-white font-bold rounded-lg shadow-md hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 transition-all duration-300">
-                Calcular Resultado
-            </button>
-            <div id="resultado" class="text-center text-lg font-semibold min-h-[2rem]"></div>
-        </div>
-    </div>
-
-    <script>
-        function calcular() {
-            try {
-                // Obter as notas
-                const nota1 = parseFloat(document.getElementById('nota1').value);
-                const nota2 = parseFloat(document.getElementById('nota2').value);
-                const nota3 = parseFloat(document.getElementById('nota3').value);
-
-                // Obter a presença
-                const aulasTotais = parseInt(document.getElementById('aulasTotais').value);
-                const aulasAssistidas = parseInt(document.getElementById('aulasAssistidas').value);
-
-                // Obter os critérios de aprovação
-                const notaMinima = parseFloat(document.getElementById('notaMinima').value);
-                const presencaMinima = parseFloat(document.getElementById('presencaMinima').value);
-
-                // Verificação de entradas inválidas
-                if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(aulasTotais) || isNaN(aulasAssistidas) || isNaN(notaMinima) || isNaN(presencaMinima)) {
-                    document.getElementById('resultado').textContent = "Erro: Por favor, preencha todos os campos com números válidos.";
-                    document.getElementById('resultado').className = "text-center text-red-500 font-semibold";
-                    return;
-                }
-
-                // Cálculo da média de notas
-                const media = (nota1 + nota2 + nota3) / 3;
-
-                // Cálculo da porcentagem de presença
-                let porcentagem_presenca = 0;
-                if (aulasTotais > 0) {
-                    porcentagem_presenca = (aulasAssistidas / aulasTotais) * 100;
-                }
-
-                // Exibir médias calculadas
-                let resultadoTexto = `Sua média de notas é: ${media.toFixed(2)}<br>`;
-                resultadoTexto += `Sua porcentagem de presença é: ${porcentagem_presenca.toFixed(2)}%<br>`;
-
-                // Verificação final de aprovação
-                if (media >= notaMinima && porcentagem_presenca >= presencaMinima) {
-                    resultadoTexto += "Parabéns! O aluno foi aprovado no ano!";
-                    document.getElementById('resultado').className = "text-center text-green-600 font-bold";
-                } else {
-                    resultadoTexto += "Infelizmente, o aluno foi reprovado.";
-                    document.getElementById('resultado').className = "text-center text-red-500 font-bold";
-                }
-
-                document.getElementById('resultado').innerHTML = resultadoTexto;
-
-            } catch (e) {
-                document.getElementById('resultado').textContent = "Ocorreu um erro no cálculo. Por favor, verifique os valores.";
-                document.getElementById('resultado').className = "text-center text-red-500 font-semibold";
-            }
-        }
-    </script>
+<body>
+<div class="wrap">
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Notas em dia</span></div><div class="top-meta"><span class="demo-pill">Demonstração</span><span id="roleBadge" class="role-pill hidden"></span></div></header>
+<main class="main">
+<section id="welcome" class="screen active" aria-labelledby="welcome-title">
+<div class="welcome"><div class="eyebrow">Acompanhe com clareza</div><h1 id="welcome-title">Como você quer conhecer o app?</h1><p>Escolha um perfil para explorar uma demonstração de acompanhamento de notas. Os dados são inventados e não representam pessoas ou uma escola real.</p>
+<div class="role-choices"><button class="role-card" type="button" data-start-role="teacher"><span class="role-icon" aria-hidden="true">🧑‍🏫</span><span><strong>Professor</strong><small>Turma de exemplo, notas e convite ilustrativo.</small></span></button><button class="role-card" type="button" data-start-role="student"><span class="role-icon" aria-hidden="true">🎓</span><span><strong>Aluno</strong><small>Notas oficiais de exemplo e simulador separado.</small></span></button></div>
+<div class="notice"><strong>Login Google ainda não configurado.</strong> Esta versão não autentica ninguém e não usa dados pessoais. Toque em um perfil para experimentar a demonstração.</div></div>
+</section>
+<section id="teacher" class="screen" aria-labelledby="teacher-title">
+<div class="page-heading"><div><div class="eyebrow">Área do professor · demonstração</div><h1 id="teacher-title">Sua turma</h1><p>Uma turma fictícia para explorar o fluxo de lançamento.</p></div><button class="switch-btn" type="button" data-switch>Trocar perfil</button></div>
+<div class="grid">
+<div class="stack"><article class="card"><div class="class-head"><div><h2>8º ano · Turma Aurora</h2><div class="subtle">Matemática · 2026 · 3 estudantes fictícios</div></div><span class="status">Exemplo</span></div>
+<div class="student-row"><div class="avatar" aria-hidden="true">LA</div><div class="student-info"><strong>Luiza A.</strong><small>Estudante fictícia</small></div><span class="grade-badge good" id="teacherGradeBadge">—</span></div>
+<div class="student-row"><div class="avatar" aria-hidden="true">BN</div><div class="student-info"><strong>Bruno N.</strong><small>Estudante fictício</small></div><span class="grade-badge">7,5</span></div>
+<div class="student-row"><div class="avatar" aria-hidden="true">CS</div><div class="student-info"><strong>Caio S.</strong><small>Estudante fictício</small></div><span class="grade-badge">8,0</span></div>
+</article>
+<article class="card"><h2>Lançar ou editar nota</h2><p class="subtle">A nota de Luiza aparece na área do aluno desta mesma demonstração, sem alterar outras notas.</p><form id="gradeForm" novalidate><div class="form-grid"><div class="field"><label for="subject">Disciplina</label><select id="subject"><option value="Matemática">Matemática</option></select></div><div class="field"><label for="period">Período</label><select id="period"><option value="1º bimestre">1º bimestre</option><option value="2º bimestre">2º bimestre</option><option value="3º bimestre">3º bimestre</option><option value="4º bimestre">4º bimestre</option></select></div></div><div class="form-grid"><div class="field"><label for="studentSelect">Estudante</label><select id="studentSelect"><option value="luiza">Luiza A. (fictícia)</option></select></div><div class="field"><label for="gradeInput">Nota oficial (0 a 10)</label><input id="gradeInput" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Ex.: 8,5" required></div></div><div class="form-actions"><button class="primary" type="submit">Salvar nota de demonstração</button><span class="subtle">Somente nesta aba</span></div><div id="teacherMsg" class="msg" aria-live="polite"></div></form></article></div>
+<div class="stack"><article class="card"><h2>Convide um estudante</h2><div class="invite"><div class="subtle">Convite apenas ilustrativo</div><div class="invite-code" aria-label="Código fictício">AURORA-8X</div><div class="subtle">Exemplo visual — não pode ser aceito nem usado para entrar em uma turma real.</div><p class="invite-note">Convites reais e cadastro ainda não estão disponíveis.</p></div><button id="inviteButton" class="secondary" type="button" style="width:100%;margin-top:13px">Ver convite de exemplo</button><div id="inviteMsg" class="msg" aria-live="polite"></div></article>
+<article class="card"><h2>Como funciona aqui</h2><p class="subtle">Ao salvar, você altera apenas a nota fictícia de Luiza. Depois, troque para <strong>Aluno</strong> para ver a mesma nota na lista oficial.</p><div class="separation">Nada é enviado, salvo ou sincronizado. Fechar esta aba encerra o estado da demonstração.</div></article></div></div>
+</section>
+<section id="student" class="screen" aria-labelledby="student-title">
+<div class="page-heading"><div><div class="eyebrow">Área do aluno · demonstração</div><h1 id="student-title">Oi, Luiza!</h1><p>Notas de estudante fictícia · 8º ano · Turma Aurora</p></div><button class="switch-btn" type="button" data-switch>Trocar perfil</button></div>
+<div class="grid student-grid"><div class="stack"><article class="card"><div class="official-head"><h2 style="margin:0">Notas oficiais lançadas</h2><span class="official-tag">DEMONSTRAÇÃO</span></div><p class="subtle">Notas fictícias publicadas pela professora neste protótipo.</p><div class="grade-list" id="officialGrades" aria-live="polite"></div><div class="separation">Esta lista é independente do simulador abaixo. Simular metas não modifica estas notas.</div></article><article class="card"><h2>Um detalhe importante</h2><p class="subtle" style="margin:0">A demonstração compartilha mudanças apenas entre os perfis nesta aba. Não há conta, servidor, gravação ou sincronização.</p></article></div>
+<div class="stack"><article class="card simulator"><div class="sim-top"><span class="sim-icon" aria-hidden="true">🧮</span><div><h2>Simulador de notas</h2><p class="subtle">Faça uma previsão sem mexer nas notas oficiais.</p></div></div>
+<div class="field"><label for="simSubject">Matéria</label><select id="simSubject"><option value="Matemática">Matemática</option><option value="Ciências">Ciências</option><option value="História">História</option></select></div>
+<div class="field"><label for="periodCount">Períodos com o mesmo peso</label><select id="periodCount"><option value="2">2 períodos</option><option value="3" selected>3 períodos</option><option value="4">4 períodos</option></select></div>
+<div id="periodInputs" class="periods"></div>
+<div class="field"><label for="targetGrade">Meta de média final (0 a 10)</label><input id="targetGrade" type="number" min="0" max="10" step="0.1" inputmode="decimal" value="7"></div>
+<button id="calculate" type="button" class="primary" style="width:100%">Calcular nota necessária</button><div id="calcMsg" class="msg" aria-live="polite"></div>
+<div id="result" class="result hidden" aria-live="polite"><span><b id="resultTitle">Resultado</b><small id="resultDetail"></small></span><strong id="resultValue"></strong></div>
+<div class="separation">Cálculo de previsão apenas. Cada período tem peso igual; períodos sem nota contam como restantes.</div></article></div></div>
+</section>
+</main><footer class="footer">Protótipo demonstrativo · sem dados pessoais · sem conexão de rede</footer></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="assets/prototipo.js"></script>
 </body>
 </html>
